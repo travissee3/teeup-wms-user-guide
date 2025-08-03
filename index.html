@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TeeUp Warehouse Management System - User Guide</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(45deg, #2c3e50, #3498db);
+        color: white;
+        padding: 30px;
+        text-align: center;
+      }
+
+      .header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        font-weight: 300;
+      }
+
+      .header p {
+        font-size: 1.2em;
+        opacity: 0.9;
+      }
+
+      .nav-tabs {
+        display: flex;
+        background: #f8f9fa;
+        border-bottom: 2px solid #e9ecef;
+        overflow-x: auto;
+      }
+
+      .nav-tab {
+        padding: 15px 25px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        font-size: 16px;
+        color: #666;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+        position: relative;
+      }
+
+      .nav-tab:hover {
+        background: #e9ecef;
+        color: #2c3e50;
+      }
+
+      .nav-tab.active {
+        background: white;
+        color: #2c3e50;
+        font-weight: 600;
+      }
+
+      .nav-tab.active::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: #3498db;
+      }
+
+      .tab-content {
+        padding: 30px;
+        min-height: 600px;
+      }
+
+      .tab-pane {
+        display: none;
+      }
+
+      .tab-pane.active {
+        display: block;
+        animation: fadeIn 0.5s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .section-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .card {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 25px;
+        border-left: 4px solid #3498db;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .card h3 {
+        color: #2c3e50;
+        margin-bottom: 15px;
+        font-size: 1.3em;
+      }
+
+      .card h4 {
+        padding-bottom: 20px;
+      }
+
+      .card p {
+        color: #666;
+        margin-bottom: 15px;
+      }
+
+      .step-list {
+        list-style: none;
+        counter-reset: step-counter;
+      }
+
+      .step-list li {
+        counter-increment: step-counter;
+        margin-bottom: 15px;
+        padding-left: 70px;
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        min-height: 25px;
+      }
+
+      .step-list li::before {
+        content: counter(step-counter);
+        position: absolute;
+        left: 0;
+        top: 0;
+        background: #3498db;
+        color: white;
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .step-checkbox {
+        width: 18px;
+        height: 18px;
+        margin-top: 5px;
+        margin-left: auto;
+        cursor: pointer;
+        accent-color: #3498db;
+        flex-shrink: 0;
+        align-self: flex-start;
+      }
+
+      .progress-container {
+        margin-top: 20px;
+        margin-bottom: 20px;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 8px;
+        background-color: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(45deg, #3498db, #2980b9);
+        border-radius: 4px;
+        transition: width 0.3s ease;
+        width: 0%;
+      }
+
+      .progress-text {
+        text-align: center;
+        margin-top: 5px;
+        font-size: 14px;
+        color: #666;
+        font-weight: 500;
+      }
+
+      .process-flow {
+        display: flex;
+        align-items: center;
+        margin: 30px 0;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .process-step {
+        background: linear-gradient(45deg, #3498db, #2980b9);
+        color: white;
+        padding: 15px 20px;
+        border-radius: 25px;
+        font-weight: 500;
+        min-width: 120px;
+        text-align: center;
+        position: relative;
+      }
+
+      .process-arrow {
+        font-size: 24px;
+        color: #3498db;
+        margin: 0 10px;
+      }
+
+      .warning-box {
+        background: #fff3cd;
+        border: 1px solid #ffeaa7;
+        border-radius: 8px;
+        padding: 15px;
+        margin: 20px 0;
+        border-left: 4px solid #f39c12;
+      }
+
+      .warning-box .icon {
+        color: #f39c12;
+        font-size: 20px;
+        margin-right: 10px;
+      }
+
+      .success-box {
+        background: #d4edda;
+        border: 1px solid #c3e6cb;
+        border-radius: 8px;
+        padding: 15px;
+        margin: 20px 0;
+        border-left: 4px solid #28a745;
+      }
+
+      .success-box .icon {
+        color: #28a745;
+        font-size: 20px;
+        margin-right: 10px;
+      }
+
+      .form-simulation {
+        background: #f8f9fa;
+        border: 2px dashed #dee2e6;
+        border-radius: 10px;
+        padding: 25px;
+        margin: 20px 0;
+        text-align: center;
+      }
+
+      .form-field {
+        display: inline-block;
+        margin: 10px;
+        padding: 8px 15px;
+        background: white;
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        font-size: 14px;
+      }
+
+      .btn {
+        background: #3498db;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+        margin: 10px;
+        transition: background 0.3s ease;
+      }
+
+      .btn:hover {
+        background: #2980b9;
+      }
+
+      .complexity-indicator {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 15px;
+      }
+
+      .complexity-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #ddd;
+      }
+
+      .complexity-dot.filled {
+        background: #3498db;
+      }
+
+      .search-box {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #e9ecef;
+        border-radius: 25px;
+        font-size: 16px;
+        margin-bottom: 20px;
+        outline: none;
+        transition: border-color 0.3s ease;
+      }
+
+      .search-box:focus {
+        border-color: #3498db;
+      }
+
+      @media (max-width: 768px) {
+        .nav-tabs {
+          flex-direction: column;
+        }
+
+        .process-flow {
+          flex-direction: column;
+        }
+
+        .process-arrow {
+          transform: rotate(90deg);
+        }
+
+        .section-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .step-list li {
+          padding-left: 50px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>📦 TeeUp Warehouse Management System</h1>
+        <p>Complete User Guide & Instructions</p>
+      </div>
+
+      <div class="nav-tabs">
+        <button class="nav-tab active" onclick="showTab('daily-ops')">
+          📋 Daily Operations
+        </button>
+        <button class="nav-tab" onclick="showTab('advanced')">
+          🔧 Advanced Features
+        </button>
+        <button class="nav-tab" onclick="showTab('setup')">
+          ⚙️ Annual Setup
+        </button>
+        <button class="nav-tab" onclick="showTab('troubleshooting')">
+          🆘 Help & Tips
+        </button>
+      </div>
+
+      <div class="tab-content">
+        <input
+          type="text"
+          class="search-box"
+          placeholder="🔍 Search for specific instructions..."
+          oninput="searchInstructions(this.value)"
+        />
+
+        <!-- Daily Operations Tab -->
+        <div id="daily-ops" class="tab-pane active">
+          <h2>Daily Operations - Quick Reference</h2>
+
+          <div class="section-grid">
+            <div class="card" data-keywords="inbound receive goods inventory">
+              <div class="complexity-indicator">
+                <span>Difficulty:</span>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot"></div>
+              </div>
+              <h3>📥 Recording Inbound Goods</h3>
+              <p>When items arrive at the warehouse</p>
+
+              <div class="process-flow">
+                <div class="process-step">Select Date</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Select Client</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Select Supplier</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Select Item</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Enter Quantity</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Record</div>
+              </div>
+
+              <ol class="step-list">
+                <li>Select today's date</li>
+                <li>Enter the PO Number (if available)</li>
+                <li>Select the Client</li>
+                <li>Select or add the Supplier</li>
+                <li>Select the Category (optional filter)</li>
+                <li>Select the specific Item</li>
+                <li>Enter the Quantity received</li>
+                <li>Add the Packaging info (optional)</li>
+                <li>Enter the Price (optional)</li>
+                <li>Add Notes (optional)</li>
+              </ol>
+
+              <div class="success-box">
+                <span class="icon">✅</span>
+                <strong>Pro Tip:</strong> Use categories to quickly find items
+                in long lists!
+              </div>
+
+              <div class="warning-box">
+                <span class="icon">⚠️</span>
+                <strong>Check for validation errors!</strong> Make sure no red
+                crosses appear before recording.
+              </div>
+
+              <div class="form-simulation">
+                <div class="form-field">📅 Date: Today</div>
+                <div class="form-field">🏢 Client: [Select]</div>
+                <div class="form-field">🏢 Supplier: [Select / Enter]</div>
+                <div class="form-field">📦 Item: [Select]</div>
+                <div class="form-field">🔢 Qty: [Enter]</div>
+                <button class="btn">Record Inbound Goods</button>
+              </div>
+            </div>
+
+            <div class="card" data-keywords="outbound ship goods delivery">
+              <div class="complexity-indicator">
+                <span>Difficulty:</span>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot"></div>
+                <div class="complexity-dot"></div>
+              </div>
+              <h3>📤 Recording Outbound Goods</h3>
+              <p>When items leave the warehouse</p>
+
+              <div class="process-flow">
+                <div class="process-step">Select Date</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Select Client</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Select Sub-Client</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Select Item</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Enter Quantity</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Record</div>
+              </div>
+
+              <ol class="step-list">
+                <li>Select today's date</li>
+                <li>Select the Client</li>
+                <li>Select the Sub-Client</li>
+                <li>Select the Category (optional filter)</li>
+                <li>Select the specific Item</li>
+                <li>Enter the Quantity issued</li>
+                <li>Add Notes (optional)</li>
+              </ol>
+
+              <div class="success-box">
+                <span class="icon">✅</span>
+                <strong>Pro Tip:</strong> Use categories to quickly find items
+                in long lists!
+              </div>
+
+              <div class="warning-box">
+                <span class="icon">⚠️</span>
+                <strong>Check for validation errors!</strong> Make sure no red
+                crosses appear before recording.
+              </div>
+
+              <div class="form-simulation">
+                <div class="form-field">📅 Date: Today</div>
+                <div class="form-field">🏢 Client: [Select]</div>
+                <div class="form-field">🏢 Sub-Client: [Select]</div>
+                <div class="form-field">📦 Item: [Select]</div>
+                <div class="form-field">🔢 Qty: [Enter]</div>
+                <button class="btn">Record Outbound Goods</button>
+              </div>
+            </div>
+
+            <div class="card" data-keywords="return goods back warehouse">
+              <div class="complexity-indicator">
+                <span>Difficulty:</span>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot"></div>
+                <div class="complexity-dot"></div>
+              </div>
+              <h3>🔄 Recording Returns</h3>
+              <p>When accountable items are returned to warehouse</p>
+
+              <div class="process-flow">
+                <div class="process-step">Select Date</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Select Client</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Select Sub-Client</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Select Item</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Enter Quantity</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Record</div>
+              </div>
+
+              <ol class="step-list">
+                <li>Select today's date</li>
+                <li>Select the returning Client</li>
+                <li>Select the returning Sub-Client</li>
+                <li>Select the Item returned</li>
+                <li>Enter the Quantity returned</li>
+                <li>Add Notes (optional)</li>
+              </ol>
+
+              <div class="warning-box">
+                <span class="icon">⚠️</span>
+                <strong>Check for validation errors!</strong> Make sure no red
+                crosses appear before recording.
+              </div>
+
+              <div class="form-simulation">
+                <div class="form-field">📅 Date: Today</div>
+                <div class="form-field">🏢 Client: [Select]</div>
+                <div class="form-field">🏢 Sub-Client: [Select]</div>
+                <div class="form-field">📦 Item: [Select]</div>
+                <div class="form-field">🔢 Qty: [Enter]</div>
+                <button class="btn">Record Return Goods</button>
+              </div>
+            </div>
+
+            <div class="card" data-keywords="surplus return supplier">
+              <div class="complexity-indicator">
+                <span>Difficulty:</span>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot"></div>
+                <div class="complexity-dot"></div>
+              </div>
+              <h3>📋 Recording Surplus</h3>
+              <p>When returning items to suppliers</p>
+
+              <div class="process-flow">
+                <div class="process-step">Select Date</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Select Client</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Select Supplier</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Select Item</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Enter Quantity</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Record</div>
+              </div>
+
+              <ol class="step-list">
+                <li>Select today's date</li>
+                <li>Select the Client</li>
+                <li>Select the Supplier</li>
+                <li>Select the Category (optional)</li>
+                <li>Select the Item returned</li>
+                <li>Enter the Quantity returned</li>
+                <li>Add Notes (optional)</li>
+              </ol>
+
+              <div class="success-box">
+                <span class="icon">✅</span>
+                <strong>Pro Tip:</strong> Use categories to quickly find items
+                in long lists!
+              </div>
+
+              <div class="warning-box">
+                <span class="icon">⚠️</span>
+                <strong>Check for validation errors!</strong> Make sure no red
+                crosses appear before recording.
+              </div>
+
+              <div class="form-simulation">
+                <div class="form-field">📅 Date: Today</div>
+                <div class="form-field">🏢 Client: [Select]</div>
+                <div class="form-field">🏢 Supplier: [Select]</div>
+                <div class="form-field">📦 Item: [Select]</div>
+                <div class="form-field">🔢 Qty: [Enter]</div>
+                <button class="btn">Record Surplus Goods</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Advanced Tab -->
+        <div id="advanced" class="tab-pane">
+          <h2>Advanced Features</h2>
+
+          <div class="section-grid">
+            <div
+              class="card"
+              data-keywords="issue voucher bulk outbound template"
+            >
+              <div class="complexity-indicator">
+                <span>Difficulty:</span>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot"></div>
+              </div>
+              <h3>📋 Issue Voucher System</h3>
+              <p>Bulk outbound processing using predefined templates</p>
+
+              <div class="process-flow">
+                <div class="process-step">Click Menu Button</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Select Client</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Select Sub-Client</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Select Template</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Generate Sheet</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Fill Quantities</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Record</div>
+              </div>
+
+              <ol class="step-list">
+                <li>Click the "Outbound with Issue Voucher" menu button</li>
+                <li>Wait for data population</li>
+                <li>Select the Client and Sub-Client</li>
+                <li>Select the Issue Voucher template</li>
+                <li>Click the "Generate Issue Voucher" button</li>
+                <li>Fill in quantities in the new sheet</li>
+                <li>Click the "Record Issue Voucher" button</li>
+                <li>Verify the quantities in the confirmation dialog</li>
+              </ol>
+            </div>
+
+            <div
+              class="card"
+              data-keywords="labels generate container outbound pallet"
+            >
+              <div class="complexity-indicator">
+                <span>Difficulty:</span>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot"></div>
+              </div>
+              <h3>🏷️ Label Generation</h3>
+              <p>Creating various types of labels for warehouse operations</p>
+
+              <div style="margin-top: 20px">
+                <h4>Container Labels:</h4>
+                <ol class="step-list">
+                  <li>Click the "Generate Labels" menu button</li>
+                  <li>Wait for data population</li>
+                  <li>Select the "Container Label" type</li>
+                  <li>Select the Client and Category</li>
+                  <li>Add all items in container</li>
+                  <li>Click the "Generate Label" button</li>
+                </ol>
+                <hr />
+
+                <h4 style="padding-top: 20px">Outbound Labels:</h4>
+                <ol class="step-list">
+                  <li>Click the "Generate Labels" menu button</li>
+                  <li>Wait for data population</li>
+                  <li>Select the "Outbound Label" type</li>
+                  <li>Select the Client and Sub-Client</li>
+                  <li>Click the "Generate Label" button</li>
+                </ol>
+                <hr />
+
+                <h4 style="padding-top: 20px">Return Pallet Labels:</h4>
+                <ol class="step-list">
+                  <li>Click the "Generate Labels" menu button</li>
+                  <li>Wait for data population</li>
+                  <li>Select the "Return Pallet Label" type</li>
+                  <li>Enter the Pallet Number</li>
+                  <li>Select the Category</li>
+                  <li>Add all items with quantities and packing details</li>
+                  <li>Verify the year and click the "Generate Label" button</li>
+                </ol>
+
+                <div class="warning-box">
+                  <span class="icon">📁</span>
+                  <strong>Labels Location:</strong> Generated labels are saved
+                  in the "Generated Labels" folder in the same directory as your
+                  Google Sheet.
+                </div>
+
+                <div class="success-box">
+                  <span class="icon">🏷️</span>
+                  <strong>Container Label:</strong> Individual item labels will
+                  be generated as well.
+                </div>
+              </div>
+            </div>
+
+            <div class="card" data-keywords="reports return accountable items">
+              <div class="complexity-indicator">
+                <span>Difficulty:</span>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot"></div>
+                <div class="complexity-dot"></div>
+              </div>
+              <h3>📊 Return Reports</h3>
+              <p>Generate PDF reports for accountable items to be returned</p>
+
+              <div class="process-flow">
+                <div class="process-step">Click Menu Button</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Uncheck Client or Sub-Client</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Generate Reports</div>
+              </div>
+
+              <ol class="step-list">
+                <li>Click the "Generate Return Reports" menu button</li>
+                <li>Wait for data population</li>
+                <li>Uncheck Clients/Sub-Clients that are not needed</li>
+                <li>Click the "Generate Reports" button</li>
+              </ol>
+
+              <div class="warning-box">
+                <span class="icon">📁</span>
+                <strong>Reports Location:</strong> Generated reports are saved
+                in a new "Return Reports" folder with timestamp in the same
+                directory as your Google Sheet.
+              </div>
+
+              <div class="success-box">
+                <span class="icon">⏱️</span>
+                <strong>Progress Tracking:</strong> Watch the lower right corner
+                for generation progress updates.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Setup Tab -->
+        <div id="setup" class="tab-pane">
+          <h2>Annual Setup & Configuration</h2>
+
+          <div class="warning-box">
+            <span class="icon">⚠️</span>
+            <strong>Important:</strong> These operations are performed once per
+            year before the event and require administrator access.
+          </div>
+
+          <div class="section-grid">
+            <div
+              class="card"
+              data-keywords="preparation setup event initialization copy folder"
+            >
+              <div class="complexity-indicator">
+                <span>Difficulty:</span>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot filled"></div>
+              </div>
+              <h3>🚀 Event Preparation</h3>
+              <p>Setting up the system for the annual event</p>
+
+              <div class="process-flow">
+                <div class="process-step">Copy Folder</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Rename Files</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Update Data</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Clean Up</div>
+              </div>
+
+              <ol class="step-list">
+                <li>
+                  Make a complete copy of last year's folder
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Rename the folder and Google Sheet to the current year
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Review the Client/Sub-Client data in the "Legend" tab
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Obtain the current year's Issue Vouchers
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Create the Issue Voucher Templates
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Update the "Master List" with new items
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Update the Client columns in the "Master List" tab
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Clean up the Client tabs (remove blank rows)
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Clear the "Inventory Flow" tab (keep headers)
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+              </ol>
+
+              <div class="progress-container">
+                <div class="progress-bar">
+                  <div class="progress-fill"></div>
+                </div>
+                <div class="progress-text">Progress: 0%</div>
+              </div>
+            </div>
+
+            <div
+              class="card"
+              data-keywords="client add new setup configuration manage"
+            >
+              <div class="complexity-indicator">
+                <span>Difficulty:</span>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot filled"></div>
+              </div>
+              <h3>🏢 Managing Clients</h3>
+              <p>Adding, editing, or configuring client information</p>
+
+              <div class="process-flow">
+                <div class="process-step">Update Legend</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Create Tabs</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Update ENV</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Modify Code</div>
+              </div>
+
+              <ol class="step-list">
+                <li>
+                  Update the Client data in the "Legend" tab
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  If adding a new client, create the Sub-Client column in the
+                  "Legend" tab
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Duplicate the Client tab for the new Client
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  If editing an existing client, update the Client tab name
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Update the ENV variables in the hidden "ENV" tab
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Modify the State.gs code to include the new Client prefix
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+              </ol>
+
+              <div class="progress-container">
+                <div class="progress-bar">
+                  <div class="progress-fill"></div>
+                </div>
+                <div class="progress-text">Progress: 0%</div>
+              </div>
+            </div>
+
+            <div
+              class="card"
+              data-keywords="items master list new category inventory"
+            >
+              <div class="complexity-indicator">
+                <span>Difficulty:</span>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot"></div>
+              </div>
+              <h3>📦 Managing Items & Categories</h3>
+              <p>Adding new items and organizing categories</p>
+
+              <div class="process-flow">
+                <div class="process-step">Add Row</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Fill Details</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Set Clients</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Verify</div>
+              </div>
+
+              <ol class="step-list">
+                <li>
+                  Add a new row in the "Master List" tab
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Fill in the Category, Item Name, Unit, Pack Size
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Specify the Volume and the applicable Clients
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Mark if an item is accountable
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Add the image link for alcohol items
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Add notes if necessary
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Copy the checksum formula from the previous row
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Verify the "Pass" status in checksum
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+              </ol>
+
+              <div class="progress-container">
+                <div class="progress-bar">
+                  <div class="progress-fill"></div>
+                </div>
+                <div class="progress-text">Progress: 0%</div>
+              </div>
+
+              <div class="warning-box">
+                <span class="icon">⚠️</span>
+                <strong>Master List Tab:</strong> Remember to update the
+                Category column if categories are modified.
+              </div>
+            </div>
+
+            <div
+              class="card"
+              data-keywords="voucher template bulk outbound form create"
+            >
+              <div class="complexity-indicator">
+                <span>Difficulty:</span>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot filled"></div>
+              </div>
+              <h3>📝 Managing Issue Voucher Templates</h3>
+              <p>Creating new templates for bulk operations</p>
+
+              <div class="process-flow">
+                <div class="process-step">Delete Old</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Duplicate Template</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Fill Data</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Configure</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Hide Tab</div>
+              </div>
+
+              <ol class="step-list">
+                <li>
+                  Delete all Voucher Templates from the previous year
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Duplicate the hidden "Voucher Template" tab
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Rename the duplicated tab
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Copy the information from the physical voucher to columns A-H
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Select the corresponding item in column I from the "Master
+                  List" tab
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Hide columns I-K
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Select the Client in cell L2
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Hide the template tabs
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+              </ol>
+
+              <div class="progress-container">
+                <div class="progress-bar">
+                  <div class="progress-fill"></div>
+                </div>
+                <div class="progress-text">Progress: 0%</div>
+              </div>
+
+              <div class="warning-box">
+                <span class="icon">📋</span>
+                <strong>Tab Name:</strong> Follow the format "X YYY" with "X"
+                being the first letter of the Client and "YYY" being the voucher
+                name.
+              </div>
+
+              <div class="warning-box">
+                <span class="icon">⚠️</span>
+                <strong>Hide Tabs:</strong> Ensure all voucher template tabs are
+                hidden from view.
+              </div>
+            </div>
+
+            <div
+              class="card"
+              data-keywords="movement types goods flow inbound outbound configure"
+            >
+              <div class="complexity-indicator">
+                <span>Difficulty:</span>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot filled"></div>
+                <div class="complexity-dot filled"></div>
+              </div>
+              <h3>⚙️ Managing Goods Movement Types</h3>
+              <p>Configuring movement types for inventory tracking</p>
+
+              <div class="process-flow">
+                <div class="process-step">Update Legend</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Update Form</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Update ENV</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Update Clients</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">Update Formatting</div>
+              </div>
+
+              <ol class="step-list">
+                <li>
+                  Update the Movement data in the "Legend" tab
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Update the corresponding form tab
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Update the ENV variables in the hidden "ENV" tab
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Update the Client tabs with the new movement type
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+                <li>
+                  Update the conditional formatting formula in the "Inventory
+                  Flow" tab
+                  <input
+                    type="checkbox"
+                    class="step-checkbox"
+                    onclick="updateProgress(this)"
+                  />
+                </li>
+              </ol>
+
+              <div class="progress-container">
+                <div class="progress-bar">
+                  <div class="progress-fill"></div>
+                </div>
+                <div class="progress-text">Progress: 0%</div>
+              </div>
+
+              <div class="warning-box">
+                <span class="icon">📋</span>
+                <strong>Form Tab:</strong> Rename the tab name, form title, and
+                button text in the Form tab.
+              </div>
+
+              <div class="warning-box">
+                <span class="icon">📋</span>
+                <strong>Client Tabs:</strong> Update the header of the original
+                movement type in the Client tabs.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Help Tab -->
+        <div id="troubleshooting" class="tab-pane">
+          <h2>Help & Troubleshooting</h2>
+
+          <div class="section-grid">
+            <div class="card">
+              <h3>🚫 Common Validation Errors</h3>
+              <div class="warning-box">
+                <span class="icon">❌</span>
+                <strong>Red Crosses in Forms:</strong> These indicate validation
+                errors that must be fixed before proceeding.
+              </div>
+
+              <ul style="padding-left: 20px; margin-top: 15px">
+                <li>
+                  <strong>Missing Required Fields:</strong> All mandatory fields
+                  must be completed
+                </li>
+                <li>
+                  <strong>Invalid Quantities:</strong> Check for negative
+                  numbers or text in quantity fields
+                </li>
+                <li>
+                  <strong>Client/Item Mismatch:</strong> Ensure the item is
+                  available for the selected client
+                </li>
+                <li>
+                  <strong>Date Format Issues:</strong> Use the date picker
+                  instead of typing dates manually
+                </li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>⚡ Performance Tips</h3>
+              <ul style="padding-left: 20px; margin-top: 15px">
+                <li>
+                  <strong>Wait for Processing:</strong> Always wait for forms to
+                  complete processing
+                </li>
+                <li>
+                  <strong>Use Categories:</strong> Filter by category to find
+                  items faster
+                </li>
+                <li>
+                  <strong>Batch Operations:</strong> Use Issue Vouchers for
+                  multiple items
+                </li>
+                <li>
+                  <strong>Regular Cleanup:</strong> Remove blank rows to improve
+                  performance
+                </li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>🔧 When Things Go Wrong</h3>
+              <ul style="padding-left: 20px; margin-top: 15px">
+                <li>
+                  <strong>Form Won't Submit:</strong> Check for validation
+                  errors and complete required fields
+                </li>
+                <li>
+                  <strong>Missing Items:</strong> Verify item exists in Master
+                  List for selected client
+                </li>
+                <li>
+                  <strong>Slow Performance:</strong> Close other browser tabs
+                  and refresh the page
+                </li>
+                <li>
+                  <strong>Data Not Saving:</strong> Ensure stable internet
+                  connection
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function showTab(tabId) {
+        // Hide all tab panes
+        const panes = document.querySelectorAll(".tab-pane");
+        panes.forEach((pane) => pane.classList.remove("active"));
+
+        // Remove active class from all tabs
+        const tabs = document.querySelectorAll(".nav-tab");
+        tabs.forEach((tab) => tab.classList.remove("active"));
+
+        // Show selected tab pane
+        document.getElementById(tabId).classList.add("active");
+
+        // Add active class to clicked tab
+        event.target.classList.add("active");
+      }
+
+      function searchInstructions(query) {
+        const cards = document.querySelectorAll(".card");
+        const searchTerm = query.toLowerCase();
+
+        cards.forEach((card) => {
+          const cardText = card.textContent.toLowerCase();
+          const keywords = card.getAttribute("data-keywords") || "";
+
+          if (
+            cardText.includes(searchTerm) ||
+            keywords.includes(searchTerm) ||
+            searchTerm === ""
+          ) {
+            card.style.display = "block";
+            card.style.opacity = "1";
+          } else {
+            card.style.display = "none";
+            card.style.opacity = "0.5";
+          }
+        });
+      }
+
+      function updateProgress(checkbox) {
+        const card = checkbox.closest(".card");
+        const checkboxes = card.querySelectorAll(".step-checkbox");
+        const progressFill = card.querySelector(".progress-fill");
+        const progressText = card.querySelector(".progress-text");
+
+        if (!checkboxes.length || !progressFill || !progressText) return;
+
+        const checkedCount = [...checkboxes].filter((cb) => cb.checked).length;
+        const totalCount = checkboxes.length;
+        const percentage = Math.round((checkedCount / totalCount) * 100);
+
+        progressFill.style.width = percentage + "%";
+        progressText.textContent = `Progress: ${percentage}%`;
+
+        // Add visual feedback
+        if (percentage === 100) {
+          progressText.style.color = "#28a745";
+          progressText.style.fontWeight = "bold";
+        } else {
+          progressText.style.color = "#666";
+          progressText.style.fontWeight = "500";
+        }
+      }
+    </script>
+  </body>
+</html>
